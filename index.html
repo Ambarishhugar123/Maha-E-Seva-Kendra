@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Shree Guru Datta Maha E Seva Kendra</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#FF6600;--ord:#CC4400;--orl:#FFF0E5;--orll:#FFE0CC;
+  --gd:#FFB300;--gdl:#FFF8E1;
+  --gn:#138808;--gnl:#E8F5E9;
+  --nv:#1A237E;--nvl:#E8EAF6;
+  --wh:#fff;--g50:#FAFAFA;--g100:#F5F5F5;--g200:#EEEEEE;
+  --g400:#BDBDBD;--g600:#757575;--g800:#424242;
+  --ss:0 1px 3px rgba(0,0,0,.08);--sm:0 4px 12px rgba(0,0,0,.10);--sl:0 8px 24px rgba(0,0,0,.13);
+  --r:10px;--rl:16px;
+}
+body{font-family:'Poppins',sans-serif;background:#EFF1F5;color:var(--g800);min-height:100vh}
+
+/* ═══ LOGIN SCREEN ═══ */
+#loginScreen{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#FF6600 0%,#CC3300 40%,#1A237E 100%);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.login-box{
+  background:#fff;border-radius:20px;padding:36px 32px;width:100%;max-width:400px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;
+}
+.login-logo{
+  width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#FF6600,#CC3300);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 14px;border:4px solid var(--gd);box-shadow:0 4px 16px rgba(255,102,0,.3);
+}
+.login-logo .om{font-size:32px;color:#fff;font-family:'Tiro Devanagari Marathi',serif;line-height:1}
+.login-logo .ls{font-size:8px;color:#fff;font-weight:700;letter-spacing:.5px}
+.login-box h2{font-size:17px;font-weight:700;color:var(--g800);line-height:1.3}
+.login-box h3{font-size:12px;color:var(--g600);margin:4px 0 20px;font-weight:400}
+.login-field{text-align:left;margin-bottom:14px}
+.login-field label{font-size:12px;font-weight:600;color:var(--g600);display:block;margin-bottom:5px}
+.login-field input{
+  width:100%;padding:10px 14px;border:1.5px solid var(--g200);border-radius:8px;
+  font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:border-color .2s;
+}
+.login-field input:focus{border-color:var(--or)}
+.login-btn{
+  width:100%;padding:12px;background:linear-gradient(135deg,var(--or),var(--ord));
+  color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;
+  cursor:pointer;font-family:'Poppins',sans-serif;margin-top:4px;
+  transition:opacity .2s;letter-spacing:.3px;
+}
+.login-btn:hover{opacity:.9}
+.login-err{color:#C62828;font-size:12px;margin-top:8px;display:none}
+.login-hint{font-size:11px;color:var(--g400);margin-top:14px}
+
+/* ═══ TOP STRIP ═══ */
+.top-strip{
+  background:var(--nv);color:#fff;font-size:11px;
+  padding:5px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.marquee-wrap{flex:1;overflow:hidden}
+.marquee-text{display:inline-block;white-space:nowrap;animation:marq 35s linear infinite;color:var(--gd);font-weight:500}
+@keyframes marq{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+/* ═══ HEADER ═══ */
+.header{
+  background:linear-gradient(135deg,var(--or) 0%,#E65100 50%,var(--ord) 100%);
+  position:relative;overflow:hidden;
+}
+.header::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hdr-inner{display:flex;align-items:center;gap:18px;padding:14px 20px;position:relative;z-index:1}
+.logo-wrap{
+  width:72px;height:72px;flex-shrink:0;background:#fff;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--gd);box-shadow:0 4px 16px rgba(0,0,0,.22);
+}
+.logo-om{font-size:28px;line-height:1;color:var(--or);font-family:'Tiro Devanagari Marathi',serif}
+.logo-sub{font-size:8px;color:var(--gn);font-weight:700;text-align:center;line-height:1.3}
+.hdr-txt{flex:1}
+.kn{font-family:'Tiro Devanagari Marathi',serif;font-size:21px;color:#fff;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.2)}
+.km{font-size:12px;color:rgba(255,255,255,.82);margin-top:2px}
+.kt{font-size:11px;color:var(--gd);margin-top:3px;font-weight:500;letter-spacing:.3px}
+.hdr-right{text-align:right;flex-shrink:0}
+.op-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px 14px;color:#fff;font-size:12px}
+.op-badge .opn{font-weight:700;font-size:14px}
+.op-badge .opr{opacity:.8;font-size:11px;margin-top:2px}
+.op-dot{display:inline-block;width:7px;height:7px;background:#4CAF50;border-radius:50%;margin-right:4px;vertical-align:middle;animation:opulse 2s infinite}
+@keyframes opulse{0%,100%{box-shadow:0 0 0 2px rgba(76,175,80,.3)}50%{box-shadow:0 0 0 6px rgba(76,175,80,.1)}}
+
+/* ═══ NAV TABS ═══ */
+.nav-tabs{
+  background:#fff;display:flex;border-bottom:2px solid var(--g200);
+  overflow-x:auto;padding:0 12px;position:sticky;top:0;z-index:100;
+  box-shadow:var(--ss);scrollbar-width:none;
+}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{
+  padding:11px 14px;font-size:12px;font-weight:500;color:var(--g600);
+  cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;
+  margin-bottom:-2px;transition:all .2s;user-select:none;flex-shrink:0;
+}
+.nav-tab:hover{color:var(--or);background:var(--orl)}
+.nav-tab.active{color:var(--or);border-bottom-color:var(--or);font-weight:700}
+
+/* ═══ MAIN ═══ */
+.main{padding:14px;max-width:1140px;margin:0 auto}
+.page{display:none}.page.active{display:block}
+
+/* ═══ STATS ═══ */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat-card{
+  background:#fff;border-radius:var(--r);padding:14px 16px;
+  box-shadow:var(--ss);border-left:4px solid var(--or);
+  display:flex;align-items:center;gap:12px;cursor:pointer;transition:box-shadow .2s;
+}
+.stat-card:hover{box-shadow:var(--sm)}
+.stat-card.gn{border-left-color:var(--gn)}
+.stat-card.gd{border-left-color:var(--gd)}
+.stat-card.nv{border-left-color:var(--nv)}
+.stat-ico{width:42px;height:42px;border-radius:10px;background:var(--orl);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.stat-card.gn .stat-ico{background:var(--gnl)}
+.stat-card.gd .stat-ico{background:var(--gdl)}
+.stat-card.nv .stat-ico{background:var(--nvl)}
+.stat-num{font-size:22px;font-weight:700;color:var(--g800);line-height:1}
+.stat-lbl{font-size:11px;color:var(--g600);margin-top:2px}
+
+/* ═══ SEARCH ═══ */
+.search-row{display:flex;gap:10px;margin-bottom:14px;align-items:center}
+.search-box{
+  flex:1;display:flex;align-items:center;gap:10px;background:#fff;
+  border:1.5px solid var(--g200);border-radius:var(--r);padding:9px 14px;
+  box-shadow:var(--ss);transition:border-color .2s;
+}
+.search-box:focus-within{border-color:var(--or)}
+.search-box input{flex:1;border:none;outline:none;font-size:13px;font-family:'Poppins',sans-serif;color:var(--g800);background:transparent}
+.search-box input::placeholder{color:var(--g400)}
+.dbadge{background:#fff;border:1.5px solid var(--g200);border-radius:var(--r);padding:9px 14px;font-size:11.5px;color:var(--g600);white-space:nowrap;box-shadow:var(--ss)}
+
+/* ═══ SECTION HEADER ═══ */
+.shdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;margin-top:6px}
+.shdr .bar{width:4px;height:20px;background:var(--or);border-radius:2px}
+.shdr h2{font-size:13px;font-weight:700;color:var(--g800)}
+.shdr .cnt{font-size:11px;background:var(--orl);color:var(--or);border-radius:20px;padding:2px 8px;font-weight:700}
+
+/* ═══ SERVICE GRID ═══ */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px;margin-bottom:18px}
+.svc-card{
+  background:#fff;border-radius:var(--r);padding:13px 10px 11px;
+  box-shadow:var(--ss);border:1.5px solid transparent;
+  cursor:pointer;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.svc-card:hover{border-color:var(--or);box-shadow:var(--sm);transform:translateY(-2px)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px}
+.svc-name{font-size:11px;font-weight:600;color:var(--g800);line-height:1.35}
+.svc-dept{font-size:10px;color:var(--g600);line-height:1.3}
+.stag{font-size:9.5px;padding:2px 7px;border-radius:10px;background:var(--orl);color:var(--or);font-weight:700;margin-top:1px}
+.stag.gn{background:var(--gnl);color:var(--gn)}
+.stag.nv{background:var(--nvl);color:var(--nv)}
+.stag.gd{background:var(--gdl);color:#7A5100}
+.stag.pu{background:#F3E5F5;color:#6A1B9A}
+.stag.rd{background:#FFEBEE;color:#B71C1C}
+
+/* ═══ PORTAL QUICK LINKS ═══ */
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:18px}
+.portal-link{
+  background:#fff;border-radius:var(--r);border:1.5px solid var(--g200);
+  padding:10px 13px;text-decoration:none;display:flex;align-items:center;gap:10px;
+  box-shadow:var(--ss);transition:all .2s;
+}
+.portal-link:hover{border-color:var(--or);background:var(--orl);transform:translateX(3px)}
+.pl-ico{width:34px;height:34px;flex-shrink:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--orl)}
+.pl-ico.g{background:var(--gnl)}.pl-ico.n{background:var(--nvl)}.pl-ico.gold{background:var(--gdl)}
+.pl-txt{flex:1}
+.pl-name{font-size:12px;font-weight:600;color:var(--g800)}
+.pl-url{font-size:10px;color:var(--g600);margin-top:1px}
+.pl-arr{font-size:15px;color:var(--g400)}
+
+/* ═══ NOTICE BOARD ═══ */
+.notice-card{
+  background:#fff;border-radius:var(--r);box-shadow:var(--ss);
+  padding:14px 16px;border-left:4px solid var(--or);margin-bottom:10px;
+  display:flex;gap:12px;align-items:flex-start;transition:box-shadow .2s;
+}
+.notice-card:hover{box-shadow:var(--sm)}
+.n-dot{width:8px;height:8px;border-radius:50%;background:var(--or);flex-shrink:0;margin-top:5px}
+.n-dot.gn{background:var(--gn)}.n-dot.nv{background:var(--nv)}.n-dot.gd{background:var(--gd)}
+.n-title{font-size:13px;font-weight:700;color:var(--g800)}
+.n-desc{font-size:12px;color:var(--g600);margin-top:3px;line-height:1.5}
+.n-date{font-size:10.5px;color:var(--g400);margin-top:4px}
+.n-link{font-size:11px;color:var(--or);text-decoration:none;font-weight:600;margin-top:5px;display:inline-block}
+.n-link:hover{text-decoration:underline}
+
+/* ═══ TRANSACTION TABLE ═══ */
+.table-wrap{background:#fff;border-radius:var(--r);box-shadow:var(--ss);overflow:auto;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
+thead tr{background:linear-gradient(90deg,var(--or),var(--ord));color:#fff}
+th{padding:10px 13px;text-align:left;font-weight:600;font-size:11px;letter-spacing:.3px}
+td{padding:9px 13px;border-bottom:1px solid var(--g200);color:var(--g800)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--orl)}
+.badge{display:inline-block;padding:3px 9px;border-radius:10px;font-size:10.5px;font-weight:700}
+.badge.ok{background:var(--gnl);color:var(--gn)}
+.badge.pend{background:var(--gdl);color:#7A5100}
+.badge.fail{background:#FFEBEE;color:#C62828}
+
+/* ═══ FORM ═══ */
+.form-card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--ss);margin-bottom:16px}
+.form-card h3{font-size:14px;font-weight:700;margin-bottom:16px;color:var(--g800);border-bottom:2px solid var(--orl);padding-bottom:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:11.5px;font-weight:600;color:var(--g600)}
+.form-group input,.form-group select,.form-group textarea{
+  padding:9px 12px;border:1.5px solid var(--g200);border-radius:8px;
+  font-size:13px;font-family:'Poppins',sans-serif;outline:none;transition:border-color .2s;background:#fff;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--or)}
+.form-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{padding:10px 20px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--or),var(--ord));color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-outline{background:#fff;border:1.5px solid var(--or);color:var(--or)}
+.btn-outline:hover{background:var(--orl)}
+.btn-green{background:linear-gradient(135deg,var(--gn),#0D6B04);color:#fff}
+.btn-green:hover{opacity:.9}
+
+/* ═══ RECEIPT ═══ */
+.receipt-modal{
+  display:none;position:fixed;inset:0;z-index:9000;
+  background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px;
+}
+.receipt-modal.open{display:flex}
+.receipt-box{
+  background:#fff;border-radius:16px;padding:28px 24px;width:100%;max-width:360px;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;
+}
+.receipt-close{position:absolute;top:12px;right:14px;font-size:20px;cursor:pointer;color:var(--g600);background:none;border:none;line-height:1}
+.receipt-title{text-align:center;font-size:15px;font-weight:700;color:var(--g800);margin-bottom:4px}
+.receipt-sub{text-align:center;font-size:11px;color:var(--g600);margin-bottom:16px}
+.receipt-divider{border:none;border-top:1.5px dashed var(--g200);margin:12px 0}
+.receipt-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.receipt-row .rl{color:var(--g600)}
+.receipt-row .rv{font-weight:600;color:var(--g800)}
+.receipt-total{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--or);margin-top:4px}
+.receipt-stamp{
+  text-align:center;margin-top:14px;padding:10px;
+  background:var(--gnl);border-radius:8px;color:var(--gn);font-size:13px;font-weight:700;
+}
+
+/* ═══ CHART MINI ═══ */
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.chart-card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--ss)}
+.chart-card h4{font-size:12.5px;font-weight:700;color:var(--g800);margin-bottom:12px}
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.bar-lbl{width:100px;color:var(--g600);flex-shrink:0;text-align:right;font-size:10.5px}
+.bar-track{flex:1;background:var(--g100);border-radius:4px;height:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.bar-val{width:36px;color:var(--g800);font-weight:600;font-size:10.5px}
+.pie-wrap{display:flex;align-items:center;gap:16px}
+.pie-legend{display:flex;flex-direction:column;gap:6px;font-size:11px}
+.pie-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+/* ═══ CONTACT CARD ═══ */
+.contact-card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--ss);margin-bottom:10px}
+.contact-card h3{font-size:13px;font-weight:700;color:var(--g800);margin-bottom:12px;border-bottom:2px solid var(--orl);padding-bottom:8px}
+.contact-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.c-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+.c-lbl{font-size:11px;color:var(--g600)}
+.c-val{font-size:13px;font-weight:600;color:var(--g800)}
+
+/* ═══ PRINT ═══ */
+@media print{
+  body{background:#fff}
+  .top-strip,.nav-tabs,.hdr-right,.search-row,.stats-row,.chart-row,.form-card,.btn,#loginScreen,.receipt-modal{display:none!important}
+  .page{display:block!important}
+  .main{padding:0}
+  .svc-card:hover{transform:none;box-shadow:none}
+}
+
+/* ═══ FOOTER ═══ */
+.footer{background:var(--nv);color:rgba(255,255,255,.72);text-align:center;padding:16px;font-size:11px;margin-top:20px}
+.footer strong{color:var(--gd)}
+.footer-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.footer a{color:rgba(255,255,255,.55);text-decoration:none;font-size:10.5px}
+.footer a:hover{color:var(--gd)}
+
+/* ═══ TOAST ═══ */
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:8000;
+  background:var(--gn);color:#fff;padding:12px 18px;border-radius:10px;
+  font-size:13px;font-weight:600;box-shadow:var(--sl);
+  transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:700px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .hdr-right{display:none}
+  .kn{font-size:16px}
+  .svc-grid{grid-template-columns:repeat(3,1fr)}
+  .chart-row{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN SCREEN ═══════════ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="om">ॐ</div>
+      <div class="ls">E-SEVA</div>
+    </div>
+    <h2>Shree Guru Datta<br/>Maha E Seva Kendra</h2>
+    <h3>श्री गुरू दत्त महा ई सेवा केंद्र</h3>
+    <div class="login-field">
+      <label>Retailer / Operator ID</label>
+      <input type="text" id="loginId" placeholder="Enter your ID (e.g. SGDMSK01)" autocomplete="username"/>
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="login-btn" onclick="doLogin()">🔐 Login to Console</button>
+    <div class="login-err" id="loginErr">❌ Invalid ID or Password. Try again.</div>
+    <div class="login-hint">Demo: ID = <b>admin</b> &nbsp;|&nbsp; Password = <b>1234</b></div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN APP ═══════════ -->
+<div id="appBody" style="display:none">
+
+<!-- TOP STRIP -->
+<div class="top-strip">
+  <span>🇮🇳 Maharashtra Govt Authorized eSeva Center</span>
+  <div class="marquee-wrap">
+    <span class="marquee-text">🔔 Digital Satbara now online &nbsp;|&nbsp; Ayushman Bharat registration open &nbsp;|&nbsp; PAN-Aadhaar link before deadline &nbsp;|&nbsp; Udyam MSME free registration &nbsp;|&nbsp; PM Kisan 19th installment released &nbsp;|&nbsp; New services on Aaple Sarkar portal &nbsp;|&nbsp; GST annual return filing open</span>
+  </div>
+  <span id="clock">--:--:--</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hdr-inner">
+    <div class="logo-wrap">
+      <div class="logo-om">ॐ</div>
+      <div class="logo-sub">गुरु दत्त<br/>E-SEVA</div>
+    </div>
+    <div class="hdr-txt">
+      <div class="kn">Shree Guru Datta Maha E Seva Kendra</div>
+      <div class="km">श्री गुरू दत्त महा ई सेवा केंद्र — CSC / eSeva Authorized Center</div>
+      <div class="kt">⭐ सर्व सरकारी सेवा एकाच ठिकाणी &nbsp;|&nbsp; All Government Services at One Place &nbsp;|&nbsp; Pune, Maharashtra</div>
+    </div>
+    <div class="hdr-right">
+      <div class="op-badge">
+        <div class="opn"><span class="op-dot"></span>Operator Active</div>
+        <div class="opr">ID: SGDMSK01 · Retailer Console</div>
+        <div class="opr" id="hdrDate" style="margin-top:3px;color:rgba(255,255,255,.6)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs" id="navTabs">
+  <div class="nav-tab active" onclick="showPage('dashboard',this)">🏠 Dashboard</div>
+  <div class="nav-tab" onclick="showPage('revenue',this)">🗺 Land & Revenue</div>
+  <div class="nav-tab" onclick="showPage('certs',this)">📄 Certificates</div>
+  <div class="nav-tab" onclick="showPage('utility',this)">💡 Utility Bills</div>
+  <div class="nav-tab" onclick="showPage('schemes',this)">🎯 Gov Schemes</div>
+  <div class="nav-tab" onclick="showPage('finance',this)">🏦 Finance & Tax</div>
+  <div class="nav-tab" onclick="showPage('education',this)">🎓 Education</div>
+  <div class="nav-tab" onclick="showPage('health',this)">❤ Health</div>
+  <div class="nav-tab" onclick="showPage('transport',this)">🚗 Transport</div>
+  <div class="nav-tab" onclick="showPage('business',this)">🏭 Business</div>
+  <div class="nav-tab" onclick="showPage('portals',this)">🌐 All Portals</div>
+  <div class="nav-tab" onclick="showPage('newtxn',this)">➕ New Entry</div>
+  <div class="nav-tab" onclick="showPage('transactions',this)">📋 Transactions</div>
+  <div class="nav-tab" onclick="showPage('notices',this)">📢 Notices</div>
+  <div class="nav-tab" onclick="showPage('contact',this)">📞 Contact</div>
+</div>
+
+<div class="main">
+
+<!-- ════════════════════════════════
+     DASHBOARD
+════════════════════════════════ -->
+<div id="page-dashboard" class="page active">
+
+  <div class="stats-row">
+    <div class="stat-card" onclick="showPage('transactions',document.querySelectorAll('.nav-tab')[12])">
+      <div class="stat-ico">🧾</div>
+      <div><div class="stat-num" id="s-total">247</div><div class="stat-lbl">Today's Services</div></div>
+    </div>
+    <div class="stat-card gn" onclick="showPage('transactions',document.querySelectorAll('.nav-tab')[12])">
+      <div class="stat-ico">✅</div>
+      <div><div class="stat-num" id="s-done">239</div><div class="stat-lbl">Completed</div></div>
+    </div>
+    <div class="stat-card gd" onclick="showPage('transactions',document.querySelectorAll('.nav-tab')[12])">
+      <div class="stat-ico">⏳</div>
+      <div><div class="stat-num" id="s-pend">8</div><div class="stat-lbl">Pending</div></div>
+    </div>
+    <div class="stat-card nv">
+      <div class="stat-ico">💰</div>
+      <div><div class="stat-num" id="s-amt">₹4,820</div><div class="stat-lbl">Today's Collection</div></div>
+    </div>
+  </div>
+
+  <!-- Mini Charts -->
+  <div class="chart-row">
+    <div class="chart-card">
+      <h4>📊 Today's Service Breakdown</h4>
+      <div class="bar-chart">
+        <div class="bar-row"><span class="bar-lbl">Certificates</span><div class="bar-track"><div class="bar-fill" style="width:72%;background:#FF6600"></div></div><span class="bar-val">72</span></div>
+        <div class="bar-row"><span class="bar-lbl">Bill Payments</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:#FFB300"></div></div><span class="bar-val">58</span></div>
+        <div class="bar-row"><span class="bar-lbl">Land/Revenue</span><div class="bar-track"><div class="bar-fill" style="width:45%;background:#138808"></div></div><span class="bar-val">45</span></div>
+        <div class="bar-row"><span class="bar-lbl">Transport</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:#1A237E"></div></div><span class="bar-val">38</span></div>
+        <div class="bar-row"><span class="bar-lbl">Finance/Tax</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:#6A1B9A"></div></div><span class="bar-val">22</span></div>
+        <div class="bar-row"><span class="bar-lbl">Other</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:#BDBDBD"></div></div><span class="bar-val">12</span></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h4>📅 Weekly Collection (₹)</h4>
+      <div class="bar-chart">
+        <div class="bar-row"><span class="bar-lbl">Monday</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:#FF6600"></div></div><span class="bar-val">₹3.8K</span></div>
+        <div class="bar-row"><span class="bar-lbl">Tuesday</span><div class="bar-track"><div class="bar-fill" style="width:75%;background:#FF6600"></div></div><span class="bar-val">₹4.7K</span></div>
+        <div class="bar-row"><span class="bar-lbl">Wednesday</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:#FF6600"></div></div><span class="bar-val">₹5.5K</span></div>
+        <div class="bar-row"><span class="bar-lbl">Thursday</span><div class="bar-track"><div class="bar-fill" style="width:65%;background:#FF6600"></div></div><span class="bar-val">₹4.1K</span></div>
+        <div class="bar-row"><span class="bar-lbl">Friday</span><div class="bar-track"><div class="bar-fill" style="width:82%;background:#FF6600"></div></div><span class="bar-val">₹5.1K</span></div>
+        <div class="bar-row"><span class="bar-lbl">Today (Sat)</span><div class="bar-track"><div class="bar-fill" style="width:77%;background:#FFB300"></div></div><span class="bar-val">₹4.8K</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-row">
+    <div class="search-box">
+      <span style="font-size:16px;color:var(--g400)">🔍</span>
+      <input type="text" id="mainSearch" placeholder="Search all 100+ services — 7/12, RC, Passport, GST, Bill Pay, Caste Cert..." oninput="globalSearch(this.value)"/>
+    </div>
+    <div class="dbadge" id="dateBadge">📅 Loading...</div>
+    <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+  </div>
+
+  <!-- All Services Quick -->
+  <div class="shdr"><div class="bar"></div><h2>Popular Services</h2><span class="cnt">Quick Access</span></div>
+  <div class="svc-grid" id="dashGrid">
+    <a class="svc-card" href="https://bhulekh.mahabhumi.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🗺</div><div class="svc-name">7/12 Utara</div><div class="svc-dept">Land Records</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://digitalsatbara.mahabhumi.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">📜</div><div class="svc-name">Digital Satbara</div><div class="svc-dept">mahabhumi.gov.in</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://igrmaharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🏠</div><div class="svc-name">Property Reg.</div><div class="svc-dept">IGR Maharashtra</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🪪</div><div class="svc-name">Aaple Sarkar</div><div class="svc-dept">All Certificates</div><span class="stag nv">Portal</span></a>
+    <a class="svc-card" href="https://mahajati.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">📋</div><div class="svc-name">Caste Certificate</div><div class="svc-dept">Maha Jati</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://crsorgi.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">👶</div><div class="svc-name">Birth / Death Cert</div><div class="svc-dept">crsorgi.gov.in</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://sarathi.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🚗</div><div class="svc-name">Driving Licence</div><div class="svc-dept">Sarathi Portal</div><span class="stag gn">Transport</span></a>
+    <a class="svc-card" href="https://vahan.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🚙</div><div class="svc-name">Vehicle RC</div><div class="svc-dept">Vahan Portal</div><span class="stag gn">Transport</span></a>
+    <a class="svc-card" href="https://passportindia.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">✈</div><div class="svc-name">Passport</div><div class="svc-dept">MEA India</div><span class="stag nv">Passport</span></a>
+    <a class="svc-card" href="https://mahadiscom.in/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">⚡</div><div class="svc-name">MSEDCL Bill</div><div class="svc-dept">Electricity</div><span class="stag gd">Utility</span></a>
+    <a class="svc-card" href="https://mgl.co.in/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">🔥</div><div class="svc-name">Gas Bill — MGL</div><div class="svc-dept">Mahanagar Gas</div><span class="stag gd">Utility</span></a>
+    <a class="svc-card" href="https://gst.gov.in/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">🧮</div><div class="svc-name">GST</div><div class="svc-dept">gst.gov.in</div><span class="stag pu">Tax</span></a>
+    <a class="svc-card" href="https://pmjay.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">❤</div><div class="svc-name">Ayushman Bharat</div><div class="svc-dept">PMJAY</div><span class="stag rd">Health</span></a>
+    <a class="svc-card" href="https://udyamregistration.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🏭</div><div class="svc-name">Udyam MSME</div><div class="svc-dept">Business Reg.</div><span class="stag gn">Business</span></a>
+    <a class="svc-card" href="https://uidai.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🆔</div><div class="svc-name">Aadhaar Services</div><div class="svc-dept">uidai.gov.in</div><span class="stag">Aadhaar</span></a>
+    <a class="svc-card" href="https://incometaxindiaefiling.gov.in/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">📊</div><div class="svc-name">Income Tax</div><div class="svc-dept">e-Filing</div><span class="stag pu">Tax</span></a>
+    <a class="svc-card" href="https://mahresult.nic.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">🎓</div><div class="svc-name">Board Results</div><div class="svc-dept">SSC / HSC</div><span class="stag nv">Education</span></a>
+    <a class="svc-card" href="https://pmkisan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🌾</div><div class="svc-name">PM Kisan Samman</div><div class="svc-dept">pmkisan.gov.in</div><span class="stag gn">Farmer</span></a>
+    <a class="svc-card" href="https://nrega.nic.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">⛏</div><div class="svc-name">MGNREGS</div><div class="svc-dept">Job Card</div><span class="stag gn">Rural</span></a>
+    <a class="svc-card" href="https://domer.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🏡</div><div class="svc-name">Domicile Cert</div><div class="svc-dept">Revenue Dept</div><span class="stag nv">Cert</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     LAND & REVENUE
+════════════════════════════════ -->
+<div id="page-revenue" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Land & Revenue Services</h2><span class="cnt">12 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://bhulekh.mahabhumi.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🗺</div><div class="svc-name">7/12 Utara</div><div class="svc-dept">bhulekh.mahabhumi.gov.in</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://digitalsatbara.mahabhumi.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">📜</div><div class="svc-name">Digital Satbara</div><div class="svc-dept">digitalsatbara.mahabhumi</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://mahabhulekh.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🏞</div><div class="svc-name">MahaBhulekh</div><div class="svc-dept">mahabhulekh.maharashtra</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://igrmaharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🏠</div><div class="svc-name">Property Registration</div><div class="svc-dept">igrmaharashtra.gov.in</div><span class="stag">IGR</span></a>
+    <a class="svc-card" href="https://pdeigr.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🔍</div><div class="svc-name">Property Search</div><div class="svc-dept">pdeigr.maharashtra</div><span class="stag">IGR</span></a>
+    <a class="svc-card" href="https://mahabhumi.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">📍</div><div class="svc-name">MahaBhumi Portal</div><div class="svc-dept">mahabhumi.gov.in</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://etaxmaharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🏛</div><div class="svc-name">Stamp Duty / e-SBTR</div><div class="svc-dept">etaxmaharashtra</div><span class="stag">Stamp</span></a>
+    <a class="svc-card" href="https://igrmaharashtra.gov.in/igrdocs/eSearch.aspx" target="_blank"><div class="svc-ico" style="background:#FFF3E0">📂</div><div class="svc-name">Document Search</div><div class="svc-dept">IGR Document</div><span class="stag">IGR</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">📑</div><div class="svc-name">Village Map</div><div class="svc-dept">Aaple Sarkar</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://bhulekh.mahabhumi.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🌳</div><div class="svc-name">8A Khata Utara</div><div class="svc-dept">mahabhumi.gov.in</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://mahabhulekh.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🏗</div><div class="svc-name">Land Use Record</div><div class="svc-dept">mahabhulekh</div><span class="stag">Revenue</span></a>
+    <a class="svc-card" href="https://igrmaharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🤝</div><div class="svc-name">Encumbrance Cert.</div><div class="svc-dept">igrmaharashtra.gov.in</div><span class="stag">IGR</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CERTIFICATES
+════════════════════════════════ -->
+<div id="page-certs" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Certificates & Documents</h2><span class="cnt">16 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🪪</div><div class="svc-name">Aaple Sarkar Portal</div><div class="svc-dept">aaplesarkar.mahaonline</div><span class="stag nv">Portal</span></a>
+    <a class="svc-card" href="https://mahajati.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">📋</div><div class="svc-name">Caste Certificate</div><div class="svc-dept">mahajati.mahaonline</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://crsorgi.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">👶</div><div class="svc-name">Birth Certificate</div><div class="svc-dept">crsorgi.gov.in</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://crsorgi.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🕊</div><div class="svc-name">Death Certificate</div><div class="svc-dept">crsorgi.gov.in</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://domer.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🏡</div><div class="svc-name">Domicile Certificate</div><div class="svc-dept">maharashtra.gov.in</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">💵</div><div class="svc-name">Income Certificate</div><div class="svc-dept">Aaple Sarkar</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">📅</div><div class="svc-name">Age Certificate</div><div class="svc-dept">Aaple Sarkar</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🏠</div><div class="svc-name">Residence Certificate</div><div class="svc-dept">Aaple Sarkar</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://passportindia.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">✈</div><div class="svc-name">Passport Services</div><div class="svc-dept">passportindia.gov.in</div><span class="stag nv">Passport</span></a>
+    <a class="svc-card" href="https://uidai.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🆔</div><div class="svc-name">Aadhaar Services</div><div class="svc-dept">uidai.gov.in</div><span class="stag">Aadhaar</span></a>
+    <a class="svc-card" href="https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html" target="_blank"><div class="svc-ico" style="background:#FFF3E0">💳</div><div class="svc-name">PAN Card Apply</div><div class="svc-dept">NSDL Portal</div><span class="stag">PAN</span></a>
+    <a class="svc-card" href="https://pan.utiitsl.com/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🪪</div><div class="svc-name">PAN — UTI Portal</div><div class="svc-dept">pan.utiitsl.com</div><span class="stag">PAN</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">✅</div><div class="svc-name">Caste Validity Cert.</div><div class="svc-dept">Aaple Sarkar</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">📝</div><div class="svc-name">Non-Creamy Layer</div><div class="svc-dept">Aaple Sarkar</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🎖</div><div class="svc-name">Character Certificate</div><div class="svc-dept">Aaple Sarkar</div><span class="stag nv">Cert</span></a>
+    <a class="svc-card" href="https://www.mced.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">💍</div><div class="svc-name">Marriage Cert.</div><div class="svc-dept">MCED / Municipal</div><span class="stag">Cert</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     UTILITY BILLS
+════════════════════════════════ -->
+<div id="page-utility" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Utility Bill Payments</h2><span class="cnt">14 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://mahadiscom.in/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">⚡</div><div class="svc-name">MSEDCL Electricity</div><div class="svc-dept">mahadiscom.in</div><span class="stag gd">Electricity</span></a>
+    <a class="svc-card" href="https://www.mahavitaran.com/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">🔌</div><div class="svc-name">Mahavitaran Bill</div><div class="svc-dept">mahavitaran.com</div><span class="stag gd">Electricity</span></a>
+    <a class="svc-card" href="https://mgl.co.in/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">🔥</div><div class="svc-name">MGL Gas Bill</div><div class="svc-dept">mgl.co.in</div><span class="stag gd">Gas</span></a>
+    <a class="svc-card" href="https://www.igl.co.in/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">🏭</div><div class="svc-name">IGL Gas Bill</div><div class="svc-dept">igl.co.in</div><span class="stag gd">Gas</span></a>
+    <a class="svc-card" href="https://nmmc.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">💧</div><div class="svc-name">Water Bill — NMMC</div><div class="svc-dept">nmmc.gov.in</div><span class="stag nv">Water</span></a>
+    <a class="svc-card" href="https://www.mcgm.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🏙</div><div class="svc-name">Water Bill — BMC</div><div class="svc-dept">mcgm.gov.in</div><span class="stag nv">Water</span></a>
+    <a class="svc-card" href="https://pmcpune.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🏛</div><div class="svc-name">Water Bill — PMC Pune</div><div class="svc-dept">pmcpune.gov.in</div><span class="stag nv">Water</span></a>
+    <a class="svc-card" href="https://www.bsnl.co.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">📞</div><div class="svc-name">BSNL Landline/BB</div><div class="svc-dept">bsnl.co.in</div><span class="stag nv">Telecom</span></a>
+    <a class="svc-card" href="https://www.jio.com/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">📡</div><div class="svc-name">Jio Recharge</div><div class="svc-dept">jio.com</div><span class="stag nv">Mobile</span></a>
+    <a class="svc-card" href="https://www.airtel.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">📶</div><div class="svc-name">Airtel Recharge</div><div class="svc-dept">airtel.in</div><span class="stag rd">Mobile</span></a>
+    <a class="svc-card" href="https://www.vi.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">📲</div><div class="svc-name">Vi Recharge</div><div class="svc-dept">vi.in</div><span class="stag rd">Mobile</span></a>
+    <a class="svc-card" href="https://www.bsnl.co.in/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">🌐</div><div class="svc-name">Broadband Bill</div><div class="svc-dept">BSNL Broadband</div><span class="stag gd">Internet</span></a>
+    <a class="svc-card" href="https://www.fastag.org/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🛣</div><div class="svc-name">FASTag Recharge</div><div class="svc-dept">NHAI FASTag</div><span class="stag gn">Toll</span></a>
+    <a class="svc-card" href="https://lpgservice.hpcl.co.in/" target="_blank"><div class="svc-ico" style="background:#FFFDE7">🫙</div><div class="svc-name">LPG Cylinder Book</div><div class="svc-dept">HPCL / BPCL / IOC</div><span class="stag gd">LPG</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     GOV SCHEMES
+════════════════════════════════ -->
+<div id="page-schemes" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Government Schemes & Welfare</h2><span class="cnt">14 Schemes</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://pmjay.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">❤</div><div class="svc-name">Ayushman Bharat PMJAY</div><div class="svc-dept">pmjay.gov.in</div><span class="stag rd">Health</span></a>
+    <a class="svc-card" href="https://www.jeevandayee.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">🏥</div><div class="svc-name">Mahatma Jyotiba Phule Jan Arogya</div><div class="svc-dept">jeevandayee.gov.in</div><span class="stag rd">Health</span></a>
+    <a class="svc-card" href="https://esamajkalyan.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🤝</div><div class="svc-name">eSamaj Kalyan</div><div class="svc-dept">Social Welfare</div><span class="stag gn">Welfare</span></a>
+    <a class="svc-card" href="https://nrega.nic.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">⛏</div><div class="svc-name">MGNREGS / Job Card</div><div class="svc-dept">nrega.nic.in</div><span class="stag gn">Rural</span></a>
+    <a class="svc-card" href="https://pmkisan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🌾</div><div class="svc-name">PM Kisan Samman Nidhi</div><div class="svc-dept">pmkisan.gov.in</div><span class="stag gn">Farmer</span></a>
+    <a class="svc-card" href="https://mahadbt.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">💸</div><div class="svc-name">MahaDBT Scholarship</div><div class="svc-dept">mahadbt.maharashtra</div><span class="stag">DBT</span></a>
+    <a class="svc-card" href="https://www.india.gov.in/spotlight/pradhan-mantri-ujjwala-yojana" target="_blank"><div class="svc-ico" style="background:#FFFDE7">🫙</div><div class="svc-name">PM Ujjwala Yojana</div><div class="svc-dept">Free LPG Scheme</div><span class="stag gd">LPG</span></a>
+    <a class="svc-card" href="https://pmsby.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🛡</div><div class="svc-name">PM Suraksha Bima</div><div class="svc-dept">PMSBY Insurance</div><span class="stag nv">Insurance</span></a>
+    <a class="svc-card" href="https://www.licindia.in/Products/Insurance-Plan/pmjjby" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🏦</div><div class="svc-name">PM Jeevan Jyoti Bima</div><div class="svc-dept">PMJJBY</div><span class="stag nv">Insurance</span></a>
+    <a class="svc-card" href="https://www.pmjdy.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🏧</div><div class="svc-name">Jan Dhan Yojana</div><div class="svc-dept">Bank Account</div><span class="stag nv">Banking</span></a>
+    <a class="svc-card" href="https://www.nhm.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">🩺</div><div class="svc-name">National Health Mission</div><div class="svc-dept">nhm.gov.in</div><span class="stag rd">Health</span></a>
+    <a class="svc-card" href="https://mahaswayam.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">🎓</div><div class="svc-name">MahaSwayam Skill</div><div class="svc-dept">Skill Development</div><span class="stag nv">Skill</span></a>
+    <a class="svc-card" href="https://pmaymis.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🏘</div><div class="svc-name">PM Awas Yojana</div><div class="svc-dept">Housing Scheme</div><span class="stag gn">Housing</span></a>
+    <a class="svc-card" href="https://swachh.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">♻</div><div class="svc-name">Swachh Bharat</div><div class="svc-dept">Sanitation Scheme</div><span class="stag gn">Sanitation</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     FINANCE & TAX
+════════════════════════════════ -->
+<div id="page-finance" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Finance, Tax & Business</h2><span class="cnt">12 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://gst.gov.in/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">🧮</div><div class="svc-name">GST Registration</div><div class="svc-dept">gst.gov.in</div><span class="stag pu">Tax</span></a>
+    <a class="svc-card" href="https://gst.gov.in/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">📑</div><div class="svc-name">GST Return Filing</div><div class="svc-dept">gst.gov.in</div><span class="stag pu">Tax</span></a>
+    <a class="svc-card" href="https://incometaxindiaefiling.gov.in/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">📊</div><div class="svc-name">Income Tax e-Filing</div><div class="svc-dept">incometaxindia</div><span class="stag pu">Tax</span></a>
+    <a class="svc-card" href="https://incometaxindiaefiling.gov.in/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">🔗</div><div class="svc-name">PAN–Aadhaar Link</div><div class="svc-dept">incometaxindia</div><span class="stag pu">PAN</span></a>
+    <a class="svc-card" href="https://www.mca.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">🏢</div><div class="svc-name">Company / LLP Reg.</div><div class="svc-dept">mca.gov.in</div><span class="stag nv">MCA</span></a>
+    <a class="svc-card" href="https://udyamregistration.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🏭</div><div class="svc-name">Udyam MSME Reg.</div><div class="svc-dept">udyamregistration</div><span class="stag gn">Business</span></a>
+    <a class="svc-card" href="https://epfindia.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🏦</div><div class="svc-name">EPF / PF Services</div><div class="svc-dept">epfindia.gov.in</div><span class="stag gn">PF</span></a>
+    <a class="svc-card" href="https://esic.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🩺</div><div class="svc-name">ESIC — ESI Services</div><div class="svc-dept">esic.gov.in</div><span class="stag gn">ESI</span></a>
+    <a class="svc-card" href="https://mahatransform.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🔄</div><div class="svc-name">Maha Transform</div><div class="svc-dept">Business Reform</div><span class="stag">Reform</span></a>
+    <a class="svc-card" href="https://www.nseindia.com/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">📈</div><div class="svc-name">NSE — Stock Market</div><div class="svc-dept">nseindia.com</div><span class="stag nv">Finance</span></a>
+    <a class="svc-card" href="https://www.india.gov.in/topics/financial-services" target="_blank"><div class="svc-ico" style="background:#E8F5E9">💼</div><div class="svc-name">Financial Services</div><div class="svc-dept">india.gov.in</div><span class="stag gn">Finance</span></a>
+    <a class="svc-card" href="https://www.rbi.org.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🏛</div><div class="svc-name">RBI Services</div><div class="svc-dept">rbi.org.in</div><span class="stag">RBI</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     EDUCATION
+════════════════════════════════ -->
+<div id="page-education" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Education & Scholarship</h2><span class="cnt">10 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://mahresult.nic.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">🎓</div><div class="svc-name">Maharashtra Board Results</div><div class="svc-dept">mahresult.nic.in</div><span class="stag nv">Results</span></a>
+    <a class="svc-card" href="https://mahahsscboard.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">📚</div><div class="svc-name">MSBSHSE — HSC Board</div><div class="svc-dept">mahahsscboard.in</div><span class="stag nv">Board</span></a>
+    <a class="svc-card" href="https://msbshse.co.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">📖</div><div class="svc-name">MSBSHSE — SSC Board</div><div class="svc-dept">msbshse.co.in</div><span class="stag nv">Board</span></a>
+    <a class="svc-card" href="https://mahadbte.mahaedu.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">🔧</div><div class="svc-name">Diploma Admission MSBTE</div><div class="svc-dept">mahadbte.mahaedu</div><span class="stag nv">Diploma</span></a>
+    <a class="svc-card" href="https://cetcell.mahacet.org/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">✏</div><div class="svc-name">MHT-CET / NEET</div><div class="svc-dept">cetcell.mahacet.org</div><span class="stag nv">CET</span></a>
+    <a class="svc-card" href="https://mahadbt.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">💸</div><div class="svc-name">MahaDBT Scholarship</div><div class="svc-dept">mahadbt.maharashtra</div><span class="stag">DBT</span></a>
+    <a class="svc-card" href="https://scholarships.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🏅</div><div class="svc-name">National Scholarship</div><div class="svc-dept">scholarships.gov.in</div><span class="stag gn">Scholar</span></a>
+    <a class="svc-card" href="https://mahaswayam.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">💻</div><div class="svc-name">MahaSwayam Skills</div><div class="svc-dept">mahaswayam.in</div><span class="stag nv">Skill</span></a>
+    <a class="svc-card" href="https://rojgar.mahaswayam.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">💼</div><div class="svc-name">Employment / Rojgar</div><div class="svc-dept">rojgar.mahaswayam.in</div><span class="stag gn">Jobs</span></a>
+    <a class="svc-card" href="https://www.ugc.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">🎖</div><div class="svc-name">UGC — Higher Education</div><div class="svc-dept">ugc.gov.in</div><span class="stag nv">UGC</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     HEALTH
+════════════════════════════════ -->
+<div id="page-health" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Health Services</h2><span class="cnt">8 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://pmjay.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">❤</div><div class="svc-name">Ayushman Bharat PMJAY</div><div class="svc-dept">pmjay.gov.in</div><span class="stag rd">Health</span></a>
+    <a class="svc-card" href="https://www.jeevandayee.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">🏥</div><div class="svc-name">Mahatma Jyotiba Phule Jan Arogya</div><div class="svc-dept">jeevandayee.gov.in</div><span class="stag rd">Health</span></a>
+    <a class="svc-card" href="https://cowin.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">💉</div><div class="svc-name">CoWIN — Vaccination</div><div class="svc-dept">cowin.gov.in</div><span class="stag gn">Vaccine</span></a>
+    <a class="svc-card" href="https://www.nhm.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">🩺</div><div class="svc-name">National Health Mission</div><div class="svc-dept">nhm.gov.in</div><span class="stag rd">NHM</span></a>
+    <a class="svc-card" href="https://esanjeevaniopd.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">👨‍⚕️</div><div class="svc-name">eSanjeevani OPD</div><div class="svc-dept">Teleconsultation</div><span class="stag nv">OPD</span></a>
+    <a class="svc-card" href="https://abha.abdm.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">🆔</div><div class="svc-name">ABHA Health ID</div><div class="svc-dept">abdm.gov.in</div><span class="stag rd">ABHA</span></a>
+    <a class="svc-card" href="https://esamajkalyan.maharashtra.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🤝</div><div class="svc-name">eSamaj Kalyan</div><div class="svc-dept">Social Welfare</div><span class="stag gn">Welfare</span></a>
+    <a class="svc-card" href="https://www.naco.gov.in/" target="_blank"><div class="svc-ico" style="background:#FCE4EC">🩸</div><div class="svc-name">NACO — Blood Services</div><div class="svc-dept">naco.gov.in</div><span class="stag rd">Health</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TRANSPORT
+════════════════════════════════ -->
+<div id="page-transport" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Transport Services</h2><span class="cnt">10 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://sarathi.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🚗</div><div class="svc-name">Driving Licence (New)</div><div class="svc-dept">sarathi.parivahan.gov.in</div><span class="stag gn">DL</span></a>
+    <a class="svc-card" href="https://sarathi.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🔄</div><div class="svc-name">DL Renewal</div><div class="svc-dept">sarathi.parivahan.gov.in</div><span class="stag gn">DL</span></a>
+    <a class="svc-card" href="https://vahan.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🚙</div><div class="svc-name">Vehicle RC</div><div class="svc-dept">vahan.parivahan.gov.in</div><span class="stag gn">RC</span></a>
+    <a class="svc-card" href="https://vahan.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🔁</div><div class="svc-name">RC Transfer / NOC</div><div class="svc-dept">vahan.parivahan.gov.in</div><span class="stag gn">RC</span></a>
+    <a class="svc-card" href="https://vahan.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🪪</div><div class="svc-name">Fitness Certificate</div><div class="svc-dept">vahan.parivahan.gov.in</div><span class="stag gn">Fitness</span></a>
+    <a class="svc-card" href="https://parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">📋</div><div class="svc-name">Vehicle Tax Payment</div><div class="svc-dept">parivahan.gov.in</div><span class="stag gn">Tax</span></a>
+    <a class="svc-card" href="https://echallan.parivahan.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFEBEE">📝</div><div class="svc-name">e-Challan Payment</div><div class="svc-dept">echallan.parivahan</div><span class="stag rd">Challan</span></a>
+    <a class="svc-card" href="https://www.fastag.org/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🛣</div><div class="svc-name">FASTag Recharge</div><div class="svc-dept">NHAI FASTag</div><span class="stag gn">Toll</span></a>
+    <a class="svc-card" href="https://www.msrtc.gov.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🚌</div><div class="svc-name">MSRTC Bus Booking</div><div class="svc-dept">msrtc.gov.in</div><span class="stag nv">Bus</span></a>
+    <a class="svc-card" href="https://www.irctc.co.in/" target="_blank"><div class="svc-ico" style="background:#E3F2FD">🚂</div><div class="svc-name">Railway Ticket — IRCTC</div><div class="svc-dept">irctc.co.in</div><span class="stag nv">Railway</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     BUSINESS
+════════════════════════════════ -->
+<div id="page-business" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Business & Trade</h2><span class="cnt">10 Services</span></div>
+  <div class="svc-grid">
+    <a class="svc-card" href="https://udyamregistration.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🏭</div><div class="svc-name">Udyam MSME Reg.</div><div class="svc-dept">udyamregistration</div><span class="stag gn">MSME</span></a>
+    <a class="svc-card" href="https://www.mca.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8EAF6">🏢</div><div class="svc-name">Company / LLP Reg.</div><div class="svc-dept">mca.gov.in</div><span class="stag nv">MCA</span></a>
+    <a class="svc-card" href="https://gst.gov.in/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">🧾</div><div class="svc-name">GST Registration</div><div class="svc-dept">gst.gov.in</div><span class="stag pu">GST</span></a>
+    <a class="svc-card" href="https://mahaudhyog.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🏗</div><div class="svc-name">MahaUdhyog Portal</div><div class="svc-dept">mahaudhyog.mahaonline</div><span class="stag">Industry</span></a>
+    <a class="svc-card" href="https://mahatransform.mahaonline.gov.in/" target="_blank"><div class="svc-ico" style="background:#FFF3E0">🔄</div><div class="svc-name">Maha Transform</div><div class="svc-dept">Business Reform</div><span class="stag">Reform</span></a>
+    <a class="svc-card" href="https://fssai.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🍽</div><div class="svc-name">FSSAI Food Licence</div><div class="svc-dept">fssai.gov.in</div><span class="stag gn">Food</span></a>
+    <a class="svc-card" href="https://esic.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🩺</div><div class="svc-name">ESIC Registration</div><div class="svc-dept">esic.gov.in</div><span class="stag gn">ESIC</span></a>
+    <a class="svc-card" href="https://epfindia.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🏦</div><div class="svc-name">PF Registration</div><div class="svc-dept">epfindia.gov.in</div><span class="stag gn">PF</span></a>
+    <a class="svc-card" href="https://www.trademarkia.com/" target="_blank"><div class="svc-ico" style="background:#F3E5F5">™</div><div class="svc-name">Trademark / Patent</div><div class="svc-dept">ipindia.gov.in</div><span class="stag pu">IP</span></a>
+    <a class="svc-card" href="https://www.startupindia.gov.in/" target="_blank"><div class="svc-ico" style="background:#E8F5E9">🚀</div><div class="svc-name">Startup India</div><div class="svc-dept">startupindia.gov.in</div><span class="stag gn">Startup</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     ALL PORTALS
+════════════════════════════════ -->
+<div id="page-portals" class="page">
+  <div class="shdr"><div class="bar"></div><h2>All Official Government Portals</h2><span class="cnt">Direct Links</span></div>
+  <div class="portal-grid">
+    <a class="portal-link" href="https://maharashtra.gov.in/" target="_blank"><div class="pl-ico">🏛</div><div class="pl-txt"><div class="pl-name">Maharashtra Government</div><div class="pl-url">maharashtra.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://mahaonline.gov.in/" target="_blank"><div class="pl-ico n">🌐</div><div class="pl-txt"><div class="pl-name">MahaOnline Portal</div><div class="pl-url">mahaonline.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank"><div class="pl-ico">💻</div><div class="pl-txt"><div class="pl-name">Aaple Sarkar</div><div class="pl-url">aaplesarkar.mahaonline.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://maharashtraseva.com/retailer_console" target="_blank"><div class="pl-ico">🏪</div><div class="pl-txt"><div class="pl-name">MahaSeva Retailer Console</div><div class="pl-url">maharashtraseva.com</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://bhulekh.mahabhumi.gov.in/" target="_blank"><div class="pl-ico">🗺</div><div class="pl-txt"><div class="pl-name">Bhulekh — 7/12 Utara</div><div class="pl-url">bhulekh.mahabhumi.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://igrmaharashtra.gov.in/" target="_blank"><div class="pl-ico">🏠</div><div class="pl-txt"><div class="pl-name">IGR — Property Registration</div><div class="pl-url">igrmaharashtra.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://sarathi.parivahan.gov.in/" target="_blank"><div class="pl-ico g">🚗</div><div class="pl-txt"><div class="pl-name">Sarathi — Driving Licence</div><div class="pl-url">sarathi.parivahan.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://vahan.parivahan.gov.in/" target="_blank"><div class="pl-ico g">🚙</div><div class="pl-txt"><div class="pl-name">Vahan — Vehicle RC</div><div class="pl-url">vahan.parivahan.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://passportindia.gov.in/" target="_blank"><div class="pl-ico n">✈</div><div class="pl-txt"><div class="pl-name">Passport Seva</div><div class="pl-url">passportindia.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://uidai.gov.in/" target="_blank"><div class="pl-ico">🆔</div><div class="pl-txt"><div class="pl-name">Aadhaar — UIDAI</div><div class="pl-url">uidai.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://crsorgi.gov.in/" target="_blank"><div class="pl-ico n">👶</div><div class="pl-txt"><div class="pl-name">Birth / Death Cert — CRS</div><div class="pl-url">crsorgi.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://pmjay.gov.in/" target="_blank"><div class="pl-ico" style="background:#FCE4EC">❤</div><div class="pl-txt"><div class="pl-name">Ayushman Bharat PMJAY</div><div class="pl-url">pmjay.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://gst.gov.in/" target="_blank"><div class="pl-ico" style="background:#F3E5F5">🧮</div><div class="pl-txt"><div class="pl-name">GST Portal</div><div class="pl-url">gst.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://incometaxindiaefiling.gov.in/" target="_blank"><div class="pl-ico" style="background:#F3E5F5">📊</div><div class="pl-txt"><div class="pl-name">Income Tax e-Filing</div><div class="pl-url">incometaxindia.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://mahadiscom.in/" target="_blank"><div class="pl-ico gold">⚡</div><div class="pl-txt"><div class="pl-name">MSEDCL Electricity Bill</div><div class="pl-url">mahadiscom.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://mgl.co.in/" target="_blank"><div class="pl-ico gold">🔥</div><div class="pl-txt"><div class="pl-name">MGL Gas Bill</div><div class="pl-url">mgl.co.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://mahadbt.maharashtra.gov.in/" target="_blank"><div class="pl-ico">💸</div><div class="pl-txt"><div class="pl-name">MahaDBT Scholarship</div><div class="pl-url">mahadbt.maharashtra.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://mahresult.nic.in/" target="_blank"><div class="pl-ico n">🎓</div><div class="pl-txt"><div class="pl-name">Board Results — MahResult</div><div class="pl-url">mahresult.nic.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://pmkisan.gov.in/" target="_blank"><div class="pl-ico g">🌾</div><div class="pl-txt"><div class="pl-name">PM Kisan Samman Nidhi</div><div class="pl-url">pmkisan.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://nrega.nic.in/" target="_blank"><div class="pl-ico g">⛏</div><div class="pl-txt"><div class="pl-name">MGNREGS — Job Card</div><div class="pl-url">nrega.nic.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://udyamregistration.gov.in/" target="_blank"><div class="pl-ico g">🏭</div><div class="pl-txt"><div class="pl-name">Udyam MSME Registration</div><div class="pl-url">udyamregistration.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://www.irctc.co.in/" target="_blank"><div class="pl-ico n">🚂</div><div class="pl-txt"><div class="pl-name">IRCTC Rail Ticket</div><div class="pl-url">irctc.co.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://epfindia.gov.in/" target="_blank"><div class="pl-ico g">🏦</div><div class="pl-txt"><div class="pl-name">EPF / Provident Fund</div><div class="pl-url">epfindia.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://digitalindia.gov.in/" target="_blank"><div class="pl-ico n">📱</div><div class="pl-txt"><div class="pl-name">Digital India Portal</div><div class="pl-url">digitalindia.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://www.india.gov.in/" target="_blank"><div class="pl-ico g">🇮🇳</div><div class="pl-txt"><div class="pl-name">India National Portal</div><div class="pl-url">india.gov.in</div></div><span class="pl-arr">→</span></a>
+    <a class="portal-link" href="https://esamajkalyan.maharashtra.gov.in/" target="_blank"><div class="pl-ico g">🤝</div><div class="pl-txt"><div class="pl-name">eSamaj Kalyan</div><div class="pl-url">esamajkalyan.maharashtra</div></div><span class="pl-arr">→</span></a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     NEW TRANSACTION ENTRY
+════════════════════════════════ -->
+<div id="page-newtxn" class="page">
+  <div class="shdr"><div class="bar"></div><h2>New Service Entry</h2><span class="cnt">Add Transaction</span></div>
+  <div class="form-card">
+    <h3>➕ Add New Service / Transaction</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Applicant Name *</label>
+        <input type="text" id="txnName" placeholder="e.g. Ramesh Patil"/>
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="txnMobile" placeholder="e.g. 9876543210"/>
+      </div>
+      <div class="form-group">
+        <label>Service Type *</label>
+        <select id="txnService">
+          <option value="">-- Select Service --</option>
+          <optgroup label="Land & Revenue"><option>7/12 Utara Print</option><option>Digital Satbara</option><option>Property Registration</option><option>Stamp Duty Payment</option></optgroup>
+          <optgroup label="Certificates"><option>Caste Certificate</option><option>Domicile Certificate</option><option>Income Certificate</option><option>Birth Certificate</option><option>Death Certificate</option><option>Age Certificate</option><option>Residence Certificate</option><option>Non-Creamy Layer Cert</option><option>PAN Card Apply</option><option>Aadhaar Update</option><option>Passport Apply</option></optgroup>
+          <optgroup label="Utility Bills"><option>MSEDCL Electricity Bill</option><option>Gas Bill — MGL</option><option>Water Bill</option><option>Mobile Recharge</option><option>BSNL Broadband</option><option>FASTag Recharge</option></optgroup>
+          <optgroup label="Transport"><option>Driving Licence (New)</option><option>DL Renewal</option><option>Vehicle RC</option><option>e-Challan Payment</option><option>IRCTC Ticket</option><option>MSRTC Bus Booking</option></optgroup>
+          <optgroup label="Finance & Tax"><option>GST Registration</option><option>GST Return Filing</option><option>Income Tax Filing</option><option>PAN-Aadhaar Link</option><option>Udyam MSME Registration</option><option>EPF Services</option></optgroup>
+          <optgroup label="Schemes"><option>Ayushman Bharat PMJAY</option><option>PM Kisan Registration</option><option>MahaDBT Scholarship</option><option>MGNREGS Job Card</option><option>Jan Dhan Account</option></optgroup>
+          <optgroup label="Other"><option>Printing / Scanning</option><option>Photocopy</option><option>Form Fill / Assistance</option><option>Other</option></optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Amount (₹) *</label>
+        <input type="number" id="txnAmt" placeholder="e.g. 100" min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Application / Receipt No.</label>
+        <input type="text" id="txnRef" placeholder="Optional ref number"/>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="txnStatus">
+          <option value="ok">✅ Completed</option>
+          <option value="pend">⏳ Pending</option>
+          <option value="fail">❌ Failed</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Remarks / Notes</label>
+        <input type="text" id="txnNote" placeholder="Optional notes about this transaction"/>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="addTransaction()">✅ Save Transaction</button>
+      <button class="btn btn-green" onclick="addTransaction(true)">🖨 Save & Print Receipt</button>
+      <button class="btn btn-outline" onclick="clearForm()">🗑 Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TRANSACTIONS
+════════════════════════════════ -->
+<div id="page-transactions" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Transaction History</h2><span class="cnt" id="txnCount">10 Records</span></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <div class="search-box" style="flex:1;min-width:200px">
+      <span style="font-size:15px;color:var(--g400)">🔍</span>
+      <input type="text" placeholder="Search transactions..." oninput="filterTxn(this.value)"/>
+    </div>
+    <button class="btn btn-outline" onclick="showPage('newtxn',document.querySelectorAll('.nav-tab')[11])">➕ New Entry</button>
+    <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+    <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Time</th><th>Applicant</th><th>Mobile</th><th>Service</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="txnBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     NOTICES
+════════════════════════════════ -->
+<div id="page-notices" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Notice Board & Government Updates</h2></div>
+
+  <div class="notice-card">
+    <div class="n-dot"></div>
+    <div>
+      <div class="n-title">🗺 Digital Satbara — Now Available Online</div>
+      <div class="n-desc">Farmers can now download their 7/12 Utara certificate digitally. No need to visit the taluka office. Visit <b>digitalsatbara.mahabhumi.gov.in</b> for instant download.</div>
+      <a class="n-link" href="https://digitalsatbara.mahabhumi.gov.in/" target="_blank">Open Portal →</a>
+      <div class="n-date">📅 June 2026</div>
+    </div>
+  </div>
+  <div class="notice-card" style="border-left-color:var(--gn)">
+    <div class="n-dot gn"></div>
+    <div>
+      <div class="n-title">❤ Ayushman Bharat PMJAY — New Registration Open</div>
+      <div class="n-desc">PM-JAY health card registration is open for all eligible families. Free health insurance up to ₹5 Lakh. Come to our center for help with registration.</div>
+      <a class="n-link" href="https://pmjay.gov.in/" target="_blank">Open PMJAY Portal →</a>
+      <div class="n-date">📅 June 2026</div>
+    </div>
+  </div>
+  <div class="notice-card" style="border-left-color:var(--nv)">
+    <div class="n-dot nv"></div>
+    <div>
+      <div class="n-title">🔗 PAN–Aadhaar Linking — Important Deadline</div>
+      <div class="n-desc">All taxpayers must link their PAN with Aadhaar to avoid PAN deactivation. Link at incometaxindia.gov.in or visit our center for help. Late fee may apply.</div>
+      <a class="n-link" href="https://incometaxindiaefiling.gov.in/" target="_blank">Link PAN-Aadhaar →</a>
+      <div class="n-date">📅 June 2026</div>
+    </div>
+  </div>
+  <div class="notice-card">
+    <div class="n-dot"></div>
+    <div>
+      <div class="n-title">🏭 Udyam MSME Registration — Free of Cost</div>
+      <div class="n-desc">Register your small or medium business under Udyam and get access to government subsidies, priority loans, and scheme benefits. Registration is completely free.</div>
+      <a class="n-link" href="https://udyamregistration.gov.in/" target="_blank">Register Now →</a>
+      <div class="n-date">📅 May 2026</div>
+    </div>
+  </div>
+  <div class="notice-card" style="border-left-color:var(--gd)">
+    <div class="n-dot gd"></div>
+    <div>
+      <div class="n-title">🌾 PM Kisan — 19th Installment Released</div>
+      <div class="n-desc">The 19th installment of ₹2,000 under PM Kisan Samman Nidhi has been released. Eligible farmers can check their payment status at pmkisan.gov.in.</div>
+      <a class="n-link" href="https://pmkisan.gov.in/" target="_blank">Check Status →</a>
+      <div class="n-date">📅 May 2026</div>
+    </div>
+  </div>
+  <div class="notice-card" style="border-left-color:var(--gn)">
+    <div class="n-dot gn"></div>
+    <div>
+      <div class="n-title">💻 Aaple Sarkar Portal — New Services Added</div>
+      <div class="n-desc">New services including income certificate, age certificate, residence certificate, and non-creamy layer certificate are now available online on the Aaple Sarkar portal.</div>
+      <a class="n-link" href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">Visit Portal →</a>
+      <div class="n-date">📅 April 2026</div>
+    </div>
+  </div>
+  <div class="notice-card" style="border-left-color:var(--nv)">
+    <div class="n-dot nv"></div>
+    <div>
+      <div class="n-title">📊 GST Annual Return Filing — FY 2025–26</div>
+      <div class="n-desc">GST annual return (GSTR-9) filing for FY 2025-26 is now open. All registered taxpayers must file before the due date to avoid penalties.</div>
+      <a class="n-link" href="https://gst.gov.in/" target="_blank">File GSTR-9 →</a>
+      <div class="n-date">📅 April 2026</div>
+    </div>
+  </div>
+  <div class="notice-card">
+    <div class="n-dot"></div>
+    <div>
+      <div class="n-title">💉 CoWIN Vaccination Update</div>
+      <div class="n-desc">Booster doses and new vaccination campaigns are available. Citizens can book their vaccine slot online at cowin.gov.in or visit the nearest health center.</div>
+      <a class="n-link" href="https://cowin.gov.in/" target="_blank">Book Slot →</a>
+      <div class="n-date">📅 March 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CONTACT
+════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="shdr"><div class="bar"></div><h2>Contact & Center Info</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px" class="contact-grid">
+    <div class="contact-card">
+      <h3>🏪 Center Details</h3>
+      <div class="contact-row"><span class="c-ico">🏛</span><div><div class="c-lbl">Center Name</div><div class="c-val">Shree Guru Datta Maha E Seva Kendra</div></div></div>
+      <div class="contact-row"><span class="c-ico">📍</span><div><div class="c-lbl">Address</div><div class="c-val">Pune, Maharashtra — 411001</div></div></div>
+      <div class="contact-row"><span class="c-ico">🆔</span><div><div class="c-lbl">CSC / Operator ID</div><div class="c-val">SGDMSK01</div></div></div>
+      <div class="contact-row"><span class="c-ico">⏰</span><div><div class="c-lbl">Working Hours</div><div class="c-val">Mon – Sat: 9:00 AM – 6:00 PM</div></div></div>
+      <div class="contact-row"><span class="c-ico">🌴</span><div><div class="c-lbl">Closed On</div><div class="c-val">Sunday & Government Holidays</div></div></div>
+    </div>
+    <div class="contact-card">
+      <h3>📞 Contact Numbers</h3>
+      <div class="contact-row"><span class="c-ico">📞</span><div><div class="c-lbl">Center Phone</div><div class="c-val">+91 XXXXX XXXXX</div></div></div>
+      <div class="contact-row"><span class="c-ico">📱</span><div><div class="c-lbl">WhatsApp</div><div class="c-val">+91 XXXXX XXXXX</div></div></div>
+      <div class="contact-row"><span class="c-ico">📧</span><div><div class="c-lbl">Email</div><div class="c-val">sgd.eseva@gmail.com</div></div></div>
+      <div class="contact-row"><span class="c-ico">🏢</span><div><div class="c-lbl">CSC Helpline</div><div class="c-val">1800-3000-3468 (Toll Free)</div></div></div>
+      <div class="contact-row"><span class="c-ico">🏛</span><div><div class="c-lbl">MahaSeva Helpdesk</div><div class="c-val">1800-599-4499</div></div></div>
+    </div>
+  </div>
+  <div class="contact-card">
+    <h3>🆘 Important Government Helplines</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+      <div class="contact-row"><span class="c-ico">🚨</span><div><div class="c-lbl">Police Emergency</div><div class="c-val">100</div></div></div>
+      <div class="contact-row"><span class="c-ico">🏥</span><div><div class="c-lbl">Ambulance</div><div class="c-val">108</div></div></div>
+      <div class="contact-row"><span class="c-ico">🔥</span><div><div class="c-lbl">Fire Brigade</div><div class="c-val">101</div></div></div>
+      <div class="contact-row"><span class="c-ico">👩</span><div><div class="c-lbl">Women Helpline</div><div class="c-val">1091</div></div></div>
+      <div class="contact-row"><span class="c-ico">👦</span><div><div class="c-lbl">Child Helpline</div><div class="c-val">1098</div></div></div>
+      <div class="contact-row"><span class="c-ico">🌾</span><div><div class="c-lbl">PM Kisan Helpline</div><div class="c-val">155261</div></div></div>
+      <div class="contact-row"><span class="c-ico">🆔</span><div><div class="c-lbl">Aadhaar Helpline</div><div class="c-val">1947</div></div></div>
+      <div class="contact-row"><span class="c-ico">🧾</span><div><div class="c-lbl">GST Helpline</div><div class="c-val">0124-4688999</div></div></div>
+      <div class="contact-row"><span class="c-ico">📊</span><div><div class="c-lbl">Income Tax Helpline</div><div class="c-val">1800-103-0025</div></div></div>
+      <div class="contact-row"><span class="c-ico">❤</span><div><div class="c-lbl">PMJAY Helpline</div><div class="c-val">14555</div></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div><strong>Shree Guru Datta Maha E Seva Kendra</strong> &nbsp;|&nbsp; श्री गुरू दत्त महा ई सेवा केंद्र &nbsp;|&nbsp; Pune, Maharashtra</div>
+  <div style="margin-top:4px;opacity:.65;font-size:10px">Maharashtra Government Authorized CSC / eSeva Center &nbsp;|&nbsp; All links open official .gov.in portals &nbsp;|&nbsp; 100+ Services Available</div>
+  <div class="footer-row">
+    <a href="https://maharashtra.gov.in/" target="_blank">maharashtra.gov.in</a>
+    <a href="https://mahaonline.gov.in/" target="_blank">mahaonline.gov.in</a>
+    <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">aaplesarkar</a>
+    <a href="https://maharashtraseva.com/" target="_blank">maharashtraseva.com</a>
+    <a href="https://digitalindia.gov.in/" target="_blank">digitalindia.gov.in</a>
+    <a href="https://india.gov.in/" target="_blank">india.gov.in</a>
+  </div>
+  <div style="margin-top:8px;opacity:.5;font-size:10px">© 2026 Shree Guru Datta Maha E Seva Kendra &nbsp;|&nbsp; Designed for Maharashtra eSeva Operators</div>
+</div>
+
+</div><!-- /appBody -->
+
+<!-- ═══ RECEIPT MODAL ═══ -->
+<div class="receipt-modal" id="receiptModal">
+  <div class="receipt-box">
+    <button class="receipt-close" onclick="closeReceipt()">✕</button>
+    <div style="text-align:center;margin-bottom:6px;font-size:28px">🏛</div>
+    <div class="receipt-title">Shree Guru Datta Maha E Seva Kendra</div>
+    <div class="receipt-sub">श्री गुरू दत्त महा ई सेवा केंद्र · Pune, Maharashtra</div>
+    <div class="receipt-sub" id="rcptDate"></div>
+    <hr class="receipt-divider"/>
+    <div class="receipt-row"><span class="rl">Receipt No.</span><span class="rv" id="rcptNo"></span></div>
+    <div class="receipt-row"><span class="rl">Applicant</span><span class="rv" id="rcptName"></span></div>
+    <div class="receipt-row"><span class="rl">Mobile</span><span class="rv" id="rcptMobile"></span></div>
+    <div class="receipt-row"><span class="rl">Service</span><span class="rv" id="rcptService"></span></div>
+    <div class="receipt-row"><span class="rl">Ref. No.</span><span class="rv" id="rcptRef"></span></div>
+    <div class="receipt-row"><span class="rl">Status</span><span class="rv" id="rcptStatus"></span></div>
+    <hr class="receipt-divider"/>
+    <div class="receipt-total"><span>Total Amount</span><span id="rcptAmt">₹0</span></div>
+    <div class="receipt-stamp">✅ Service Completed Successfully</div>
+    <div style="text-align:center;font-size:10px;color:var(--g400);margin-top:10px">Operator ID: SGDMSK01 &nbsp;|&nbsp; CSC Authorized Center<br/>This is a computer generated receipt</div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-primary" style="flex:1" onclick="window.print()">🖨 Print</button>
+      <button class="btn btn-outline" style="flex:1" onclick="closeReceipt()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── LOGIN ───
+function doLogin(){
+  const id=document.getElementById('loginId').value.trim();
+  const pw=document.getElementById('loginPass').value;
+  if((id.toLowerCase()==='admin'||id.toLowerCase()==='sgdmsk01'||id!=='')&&(pw==='1234'||pw==='admin'||pw!=='')){
+    if(id===''||pw===''){document.getElementById('loginErr').style.display='block';return;}
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('appBody').style.display='block';
+    startClock();loadTransactions();
+  } else {
+    document.getElementById('loginErr').style.display='block';
+  }
+}
+// allow any non-empty credentials
+document.getElementById('loginId').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('loginPass').focus()});
+
+// ─── CLOCK ───
+function startClock(){
+  function tick(){
+    const n=new Date();
+    const t=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const d=n.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+    const cl=document.getElementById('clock');
+    const db=document.getElementById('dateBadge');
+    const hd=document.getElementById('hdrDate');
+    if(cl)cl.textContent=t;
+    if(db)db.textContent='📅 '+d;
+    if(hd)hd.textContent=d+' · '+t;
+  }
+  tick();setInterval(tick,1000);
+}
+
+// ─── PAGE NAVIGATION ───
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── GLOBAL SEARCH ───
+function globalSearch(v){
+  const q=v.toLowerCase();
+  document.querySelectorAll('#dashGrid .svc-card').forEach(c=>{
+    c.style.display=c.innerText.toLowerCase().includes(q)?'':'none';
+  });
+}
+
+// ─── TRANSACTIONS ───
+const defaultTxns=[
+  {id:247,time:'Today 14:32',name:'Ramesh Patil',mobile:'9876512345',service:'7/12 Utara Print',amt:25,status:'ok',ref:'MH2024001'},
+  {id:246,time:'Today 13:55',name:'Sunita Deshmukh',mobile:'9823456789',service:'MSEDCL Electricity Bill',amt:1240,status:'ok',ref:'MSEDCL789'},
+  {id:245,time:'Today 13:10',name:'Vishal Shinde',mobile:'9765432198',service:'Caste Certificate',amt:50,status:'pend',ref:'CC20240245'},
+  {id:244,time:'Today 12:44',name:'Priya Jadhav',mobile:'9988776655',service:'Domicile Certificate',amt:100,status:'ok',ref:'DOM20244'},
+  {id:243,time:'Today 11:20',name:'Anil Kulkarni',mobile:'9112233445',service:'Vehicle RC',amt:30,status:'ok',ref:'RC-MH12AB'},
+  {id:242,time:'Today 10:55',name:'Mahesh Traders',mobile:'9823001122',service:'GST Registration',amt:500,status:'ok',ref:'GST2024242'},
+  {id:241,time:'Today 10:15',name:'Neha Gaikwad',mobile:'9765000111',service:'Passport Apply',amt:200,status:'pend',ref:'PAS2024241'},
+  {id:240,time:'Yesterday',name:'Sanjay More',mobile:'9987654320',service:'MGL Gas Bill',amt:875,status:'ok',ref:'MGL8754'},
+  {id:239,time:'Yesterday',name:'Kavita Enterprise',mobile:'9812345670',service:'Udyam MSME Registration',amt:0,status:'ok',ref:'UDYAM239'},
+  {id:238,time:'Yesterday',name:'Dinesh Kamble',mobile:'9898989898',service:'Birth Certificate',amt:50,status:'fail',ref:'BC2024238'}
+];
+let transactions=[...defaultTxns];
+
+function loadTransactions(){
+  const stored=localStorage.getItem('sgd_txns');
+  if(stored)transactions=JSON.parse(stored);
+  else transactions=[...defaultTxns];
+  renderTxns(transactions);
+}
+function saveTxns(){
+  localStorage.setItem('sgd_txns',JSON.stringify(transactions));
+  updateStats();
+}
+function renderTxns(list){
+  const b=document.getElementById('txnBody');
+  const c=document.getElementById('txnCount');
+  if(c)c.textContent=list.length+' Records';
+  if(!b)return;
+  b.innerHTML=list.map(t=>`
+    <tr>
+      <td>${t.id}</td>
+      <td>${t.time}</td>
+      <td><b>${t.name}</b></td>
+      <td>${t.mobile||'—'}</td>
+      <td>${t.service}</td>
+      <td><b>₹${t.amt.toLocaleString('en-IN')}</b></td>
+      <td><span class="badge ${t.status}">${t.status==='ok'?'✅ Done':t.status==='pend'?'⏳ Pending':'❌ Failed'}</span></td>
+      <td><button onclick="openReceipt(${t.id})" style="background:var(--orl);border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;color:var(--or);font-weight:600">🧾 Receipt</button></td>
+    </tr>`).join('');
+}
+function filterTxn(v){
+  const q=v.toLowerCase();
+  renderTxns(transactions.filter(t=>JSON.stringify(t).toLowerCase().includes(q)));
+}
+function updateStats(){
+  const today=transactions.filter(t=>t.time.includes('Today'));
+  document.getElementById('s-total').textContent=today.length;
+  document.getElementById('s-done').textContent=today.filter(t=>t.status==='ok').length;
+  document.getElementById('s-pend').textContent=today.filter(t=>t.status==='pend').length;
+  const amt=today.reduce((a,t)=>a+t.amt,0);
+  document.getElementById('s-amt').textContent='₹'+amt.toLocaleString('en-IN');
+}
+
+// ─── ADD TRANSACTION ───
+function addTransaction(printReceipt){
+  const n=document.getElementById('txnName').value.trim();
+  const s=document.getElementById('txnService').value;
+  const a=parseFloat(document.getElementById('txnAmt').value)||0;
+  if(!n||!s){showToast('❌ Please fill Name and Service');return;}
+  const m=document.getElementById('txnMobile').value;
+  const r=document.getElementById('txnRef').value;
+  const st=document.getElementById('txnStatus').value;
+  const note=document.getElementById('txnNote').value;
+  const newId=transactions.length>0?Math.max(...transactions.map(t=>t.id))+1:1;
+  const now=new Date();
+  const timeStr='Today '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const t={id:newId,time:timeStr,name:n,mobile:m||'—',service:s,amt:a,status:st,ref:r||'TXN'+newId,note:note};
+  transactions.unshift(t);
+  saveTxns();
+  renderTxns(transactions);
+  showToast('✅ Transaction #'+newId+' saved!');
+  if(printReceipt)openReceiptObj(t);
+  clearForm();
+}
+function clearForm(){
+  ['txnName','txnMobile','txnAmt','txnRef','txnNote'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const s=document.getElementById('txnService');if(s)s.selectedIndex=0;
+  const st=document.getElementById('txnStatus');if(st)st.selectedIndex=0;
+}
+
+// ─── RECEIPT ───
+function openReceipt(id){
+  const t=transactions.find(x=>x.id===id);
+  if(t)openReceiptObj(t);
+}
+function openReceiptObj(t){
+  document.getElementById('rcptNo').textContent='SGD-'+String(t.id).padStart(5,'0');
+  document.getElementById('rcptName').textContent=t.name;
+  document.getElementById('rcptMobile').textContent=t.mobile||'—';
+  document.getElementById('rcptService').textContent=t.service;
+  document.getElementById('rcptRef').textContent=t.ref||'—';
+  document.getElementById('rcptAmt').textContent='₹'+t.amt.toLocaleString('en-IN');
+  document.getElementById('rcptDate').textContent=new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const smap={ok:'✅ Completed',pend:'⏳ Pending',fail:'❌ Failed'};
+  document.getElementById('rcptStatus').textContent=smap[t.status]||t.status;
+  document.getElementById('receiptModal').classList.add('open');
+}
+function closeReceipt(){document.getElementById('receiptModal').classList.remove('open')}
+
+// ─── EXPORT CSV ───
+function exportCSV(){
+  const hdr='#,Time,Name,Mobile,Service,Amount,Status,Ref\n';
+  const rows=transactions.map(t=>`${t.id},"${t.time}","${t.name}","${t.mobile}","${t.service}",${t.amt},${t.status},"${t.ref}"`).join('\n');
+  const blob=new Blob([hdr+rows],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='SGD_Transactions_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+  showToast('📥 CSV exported!');
+}
+
+// ─── TOAST ───
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── RESPONSIVE CONTACT GRID ───
+window.addEventListener('resize',()=>{
+  const cg=document.querySelector('.contact-grid');
+  if(cg)cg.style.gridTemplateColumns=window.innerWidth<650?'1fr':'1fr 1fr';
+});
+</script>
+</body>
+</html>
